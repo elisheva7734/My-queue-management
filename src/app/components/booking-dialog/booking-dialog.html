@@ -1,0 +1,33 @@
+<div class="backdrop" (click)="closed.emit()">
+  <div class="dialog" dir="rtl" (click)="$event.stopPropagation()">
+    <h2>קביעת תור אצל {{ doctor.name }}</h2>
+
+    <label>שם מלא
+      <input type="text" [(ngModel)]="patientName" />
+    </label>
+
+    <label>תאריך
+      <input type="date" [min]="today" [(ngModel)]="date" (ngModelChange)="time = ''" />
+    </label>
+
+    @if (date) {
+      <div class="slots">
+        @for (slot of service.slots; track slot) {
+          <button type="button" class="slot"
+                  [class.selected]="slot === time"
+                  [disabled]="isTaken(slot)"
+                  (click)="time = slot">{{ slot }}</button>
+        }
+      </div>
+    }
+
+    @if (error) {
+      <p class="error">{{ error }}</p>
+    }
+
+    <div class="actions">
+      <button type="button" class="confirm" (click)="confirm()">אישור</button>
+      <button type="button" class="cancel" (click)="closed.emit()">ביטול</button>
+    </div>
+  </div>
+</div>

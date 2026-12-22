@@ -1,0 +1,65 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.dialog {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  width: min(420px, 92vw);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+h2 { margin: 0; font-size: 20px; color: #0f4c5c; }
+
+label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+
+input { padding: 8px; border: 1px solid #d1d5db; border-radius: 8px; }
+
+.slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+.slot {
+  padding: 8px 0;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+.slot.selected { background: #2a9d8f; color: #fff; border-color: #2a9d8f; }
+.slot:disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.error { color: #b91c1c; margin: 0; font-size: 14px; }
+
+.actions { display: flex; gap: 8px; }
+
+.confirm {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #2a9d8f;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancel {
+  padding: 10px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}

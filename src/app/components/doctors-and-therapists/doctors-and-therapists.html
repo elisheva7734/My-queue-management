@@ -1,0 +1,38 @@
+<section class="page" dir="rtl">
+  <h1 class="title">הצוות שלנו</h1>
+  <p class="subtitle">בחרו רופא/ה וקבעו תור בקליק</p>
+
+  <div class="filters">
+    @for (f of filteredTags; track f) {
+      <button type="button" class="filter-btn"
+              [class.active]="selectedFilter() === f"
+              (click)="selectedFilter.set(f)">{{ f }}</button>
+    }
+  </div>
+
+  @if (confirmation()) {
+    <p class="confirmation">{{ confirmation() }}</p>
+  }
+
+  <div class="grid">
+    @for (doctor of filteredDoctors(); track doctor.id) {
+      <article class="card">
+        <span class="tag" [class]="'tag ' + getTagClass(doctor.tag)">{{ doctor.tag }}</span>
+
+        <!-- <div class="avatar">{{ getInitials(doctor.name) }}</div> -->
+
+        <h2 class="name">{{ doctor.name }}</h2>
+        <p class="description">{{ doctor.description }}</p>
+
+        <button type="button" class="book-btn" (click)="openBooking(doctor)">קביעת תור</button>
+      </article>
+    }
+  </div>
+
+  @if (selectedDoctor(); as doctor) {
+    <app-booking-dialog [doctor]="doctor"
+                        (close)="selectedDoctor.set(null)"
+                        (booked)="onBooked($event)">
+    </app-booking-dialog>
+  }
+</section>

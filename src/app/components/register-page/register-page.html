@@ -1,0 +1,37 @@
+<div class="auth-card" dir="rtl">
+  <div class="mode-switch">
+    <button type="button" [class.active]="isNewUser" (click)="switchMode(true)">משתמש חדש</button>
+    <button type="button" [class.active]="!isNewUser" (click)="switchMode(false)">משתמש קיים</button>
+  </div>
+
+  @if (isNewUser) {
+    <form #authForm="ngForm" (ngSubmit)="submitForm(authForm)">
+      <label for="username">שם מלא</label>
+      <input type="text" id="username" name="username" [(ngModel)]="newUserData.username" required>
+
+      <label for="email">מייל</label>
+      <input type="email" id="email" name="email" [(ngModel)]="newUserData.email" required>
+
+      <label for="phone">טלפון</label>
+      <input type="tel" id="phone" name="phone" [(ngModel)]="newUserData.phone" required>
+
+      <label for="password">סיסמה</label>
+      <input type="password" id="password" name="password" [(ngModel)]="newUserData.password" required>
+
+      <label for="confirm-password">אימות סיסמה</label>
+      <input type="password" id="confirm-password" name="confirm-password" [(ngModel)]="newUserData.confirmPassword" required>
+
+      <button type="submit" class="submit-btn" [disabled]="authForm.invalid">יצירת חשבון</button>
+    </form>
+  } @else {
+    <form #loginForm="ngForm" (ngSubmit)="submitForm(loginForm)">
+      <label for="username">שם מלא</label>
+      <input type="text" id="username" name="username" [(ngModel)]="existingUserData.username" required>
+
+      <label for="password">סיסמה</label>
+      <input type="password" id="password" name="password" [(ngModel)]="existingUserData.password" required>
+
+      <button type="submit" class="submit-btn" [disabled]="loginForm.invalid">כניסה</button>
+    </form>
+  }
+</div>
